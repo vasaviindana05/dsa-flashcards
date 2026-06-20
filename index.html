@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+      <title>FlashCards</title>
+
+       </head>
+      <body style="background-color : rgb(58, 8, 58) ; color : white ;display :flex;justify-content : center ;align-items : center ;height:90vh">
+        <div style ="text-align : center">
+            <h1 id="questionText" ></h1>
+            <p style="font-size : 22px"id="answerText" style="display : none"></p>
+             <script>
+             const cards =[
+             {question : "What is the time complexity of binary search",answer:"O(log n)"},
+             {question : "What is a stack's access pattern called",answer:"LIFO — Last In, First Out"},
+             {question : "What is a queue's access pattern called",answer:"FIFO — First In, First Out"},
+             {question : "What is the worst-case time complexity of bubble sort",answer:"O(n²)"},
+             {question : "What does a hash map provide on average for lookups",answer:"O(1) average time complexity"},
+             {question : "What is recursion",answer:" A function calling itself to solve smaller instances of a problem"},
+             {question : "What is a linked list's main advantage over an array",answer:" O(1) insertion/deletion at the head, no resizing needed"},
+             {question : "What is the space complexity of an iterative vs recursive Fibonacci solution",answer:"Iterative is O(1), recursive is O(n) due to call stack"}
+            ]
+let index=0;
+function showcard(){
+    document.getElementById("questionText").textContent =cards[index].question;
+    document.getElementById("answerText").textContent = cards[index].answer;
+}
+showcard();
+function nextcard(){
+    index=(index+1)%cards.length;
+    showcard();
+}
+function prevcard(){
+    index=(index-1)%cards.length;
+    showcard();
+}
+</script>
+<button style= "font-size :18px ; background-color :  black ; padding: 10px 20px ; border-radius: 8px  ;cursor: pointer; color :white" onClick="document.getElementById('answerText').style.display = 'block'">Show answer</button>
+            <button style= "font-size :18px  ;background-color :  black ;padding: 10px 20px; border-radius: 8px ;cursor: pointer ; color : white" onClick="nextcard()">Next</button>
+            <button style= "font-size :18px ;background-color :  black ;padding: 10px 20px ;border-radius: 8px ; cursor: pointer;color:white"  onClick="prevcard()">Prev</button>
+            
+        </div>
+      </body>
+   
+</html>
